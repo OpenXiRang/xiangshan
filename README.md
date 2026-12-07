@@ -1,26 +1,27 @@
-# xiangshan
+<div align="center">
 
-OpenXiangShan's XiangShan, the high-performance RISC-V core, taken as a black box.
+<h1>xiangshan</h1>
 
-![maturity](https://img.shields.io/badge/maturity-planned-lightgrey) ![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0%20OR%20MulanPSL--2.0-blue) ![upstream](https://img.shields.io/badge/upstream-MulanPSL--2.0-lightgrey)
+<a href="https://github.com/Tape-Out/xrspec"><img alt="spec" src="https://img.shields.io/badge/spec-v0.3-2E3440?style=flat-square"></a>
+<img alt="lang" src="https://img.shields.io/badge/lang-BSV-4C6A92?style=flat-square">
+<a href="LICENSE-MIT"><img alt="MIT" src="https://img.shields.io/badge/MIT-5E81AC?style=flat-square"></a>
+<a href="LICENSE-APACHE"><img alt="Apache-2.0" src="https://img.shields.io/badge/Apache--2.0-6D8CB5?style=flat-square"></a>
+<a href="LICENSE-MULAN"><img alt="MulanPSL-2.0" src="https://img.shields.io/badge/MulanPSL--2.0-8FC6D6?style=flat-square"></a>
 
-Part of the [Tape-Out](https://github.com/Tape-Out) IP library, wired up by
-[`xirang`](https://github.com/Tape-Out/xirang). The core is a submodule at
-`third_party/xiangshan`, on upstream's default branch `kunminghu-v3`; nothing in it is
-modified.
+<sub>XiangShan high-performance RISC-V processor wrapper for Tape-Out.</sub>
 
-## Status
+</div>
 
-Planned. Only the submodule is in place; the manifest and CI arrive with the integration.
+<hr>
 
-## License
+<h3>Usage</h3>
 
-任选其一：
+```console
+$ ran lint xiangshan
+```
 
-- [MIT](LICENSE-MIT)
-- [Apache 2.0](LICENSE-APACHE)
-- [木兰宽松许可证 第2版](LICENSE-MULAN)
+<hr>
 
-`SPDX-License-Identifier: MIT OR Apache-2.0 OR MulanPSL-2.0`
+<h3>License</h3>
 
-除非另行说明，你提交的贡献按上述三者同时授权，不附加其他条件。
+Licensed under [MIT](LICENSE-MIT), [Apache-2.0](LICENSE-APACHE), or [MulanPSL-2.0](LICENSE-MULAN).
