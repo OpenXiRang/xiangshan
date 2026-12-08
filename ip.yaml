@@ -1,0 +1,140 @@
+name: xiangshan
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: chisel
+identity:
+  slug: xiangshan-xirang-foreign
+  display_name: XiangShan (Kunminghu)
+  summary: OpenXiangShan Kunminghu out-of-order RV64GCBK processor in Chisel, integrated as an OpenXiRang black-box IP.
+  category: processor
+  subcategories:
+  - riscv
+  ip_family: xiangshan
+  integration_profile: []
+  maturity: planned
+contract:
+  version: 1
+  ctrl:
+    shape: none
+    aw: 64
+    dw: 64
+params:
+  config:
+    type: choice
+    values:
+    - MinimalConfig
+    - DefaultConfig
+    default: MinimalConfig
+    desc: XiangShan elaboration configuration preset
+emit:
+- kind: foreign
+  lang: sv
+  top: XSTop
+  setup: chisel
+  rtl:
+  - build/rtl/XSTop.sv
+  clock:
+    port: io_clock
+  reset:
+    port: io_reset
+    active: high
+    sync: true
+  ports:
+  - endpoint: mem
+    kind: transaction
+    role: manager
+    profile: axi4
+    map:
+      awid: memory_awid
+      awaddr: memory_awaddr
+      awlen: memory_awlen
+      awsize: memory_awsize
+      awburst: memory_awburst
+      awlock: memory_awlock
+      awcache: memory_awcache
+      awprot: memory_awprot
+      awqos: memory_awqos
+      awvalid: memory_awvalid
+      awready: memory_awready
+      wdata: memory_wdata
+      wstrb: memory_wstrb
+      wlast: memory_wlast
+      wvalid: memory_wvalid
+      wready: memory_wready
+      bid: memory_bid
+      bresp: memory_bresp
+      bvalid: memory_bvalid
+      bready: memory_bready
+      arid: memory_arid
+      araddr: memory_araddr
+      arlen: memory_arlen
+      arsize: memory_arsize
+      arburst: memory_arburst
+      arlock: memory_arlock
+      arcache: memory_arcache
+      arprot: memory_arprot
+      arqos: memory_arqos
+      arvalid: memory_arvalid
+      arready: memory_arready
+      rid: memory_rid
+      rdata: memory_rdata
+      rresp: memory_rresp
+      rlast: memory_rlast
+      rvalid: memory_rvalid
+      rready: memory_rready
+  - endpoint: periph
+    kind: transaction
+    role: manager
+    profile: axi4
+    map:
+      awid: peripheral_awid
+      awaddr: peripheral_awaddr
+      awlen: peripheral_awlen
+      awsize: peripheral_awsize
+      awburst: peripheral_awburst
+      awlock: peripheral_awlock
+      awcache: peripheral_awcache
+      awprot: peripheral_awprot
+      awqos: peripheral_awqos
+      awvalid: peripheral_awvalid
+      awready: peripheral_awready
+      wdata: peripheral_wdata
+      wstrb: peripheral_wstrb
+      wlast: peripheral_wlast
+      wvalid: peripheral_wvalid
+      wready: peripheral_wready
+      bid: peripheral_bid
+      bresp: peripheral_bresp
+      bvalid: peripheral_bvalid
+      bready: peripheral_bready
+      arid: peripheral_arid
+      araddr: peripheral_araddr
+      arlen: peripheral_arlen
+      arsize: peripheral_arsize
+      arburst: peripheral_arburst
+      arlock: peripheral_arlock
+      arcache: peripheral_arcache
+      arprot: peripheral_arprot
+      arqos: peripheral_arqos
+      arvalid: peripheral_arvalid
+      arready: peripheral_arready
+      rid: peripheral_rid
+      rdata: peripheral_rdata
+      rresp: peripheral_rresp
+      rlast: peripheral_rlast
+      rvalid: peripheral_rvalid
+      rready: peripheral_rready
+  - endpoint: irq
+    kind: event
+    role: sink
+    map:
+      extIntrs: io_extIntrs
+tasks:
+  chisel:
+    desc: Elaborate XiangShan SystemVerilog via Mill and CIRCT firtool and emit build/receipt.json
+    run: bash gen.sh
+    timeout: 3600
+targets:
+  foreign:
+    driver: foreign

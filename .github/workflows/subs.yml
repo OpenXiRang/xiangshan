@@ -1,0 +1,11 @@
+name: subs
+on:
+  schedule:
+    - cron: "41 3 1,16 * *"
+  workflow_dispatch:
+jobs:
+  subs:
+    uses: Tape-Out/.github/.github/workflows/sub-sync.yml@main
+    permissions:
+      contents: write
+      pull-requests: write
