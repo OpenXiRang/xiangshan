@@ -9,6 +9,13 @@ NUM_CORES="${NUM_CORES:-1}"
 XS_DIR="$PWD/third_party/xiangshan"
 export NOOP_HOME="${NOOP_HOME:-$XS_DIR}"
 
+if ! command -v mill >/dev/null 2>&1; then
+  mkdir -p build
+  [ -x build/mill ] || curl -fsSL -o build/mill https://repo1.maven.org/maven2/com/lihaoyi/mill-dist/0.12.17/mill-dist-0.12.17.exe
+  chmod +x build/mill
+  export PATH="$PWD/build:$PATH"
+fi
+
 if [ ! -e "$XS_DIR/rocket-chip/cde/src" ] || [ ! -e "$XS_DIR/XSCache/OpenNCB" ]; then
   git -C "$XS_DIR" submodule update --init --depth 1
   git -C "$XS_DIR/rocket-chip" submodule update --init --depth 1 cde hardfloat

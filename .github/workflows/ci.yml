@@ -5,3 +5,5 @@ jobs:
     uses: Tape-Out/.github/.github/workflows/pkg-ci.yml@main
     permissions:
       contents: write
+    with:
+      apt: openjdk-17-jdk-headless time
