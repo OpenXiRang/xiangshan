@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 CONFIG="${CONFIG:-MinimalConfig}"
-JVM_XMX="${JVM_XMX:-10G}"
+JVM_XMX="${JVM_XMX:-6G}"
 JVM_XSS="${JVM_XSS:-256m}"
 NUM_CORES="${NUM_CORES:-1}"
 XS_DIR="$PWD/third_party/xiangshan"

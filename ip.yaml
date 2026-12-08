@@ -130,6 +130,8 @@ emit:
     role: sink
     map:
       extIntrs: io_extIntrs
+  limits:
+  - MinimalConfig locally elaborated to 1,896 SV files (2,201,296 lines).
 tasks:
   chisel:
     desc: Elaborate XiangShan SystemVerilog via Mill and CIRCT firtool and emit build/receipt.json
