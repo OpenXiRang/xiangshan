@@ -6,7 +6,7 @@ lang: chisel
 identity:
   slug: xiangshan-xirang-foreign
   display_name: XiangShan (Kunminghu)
-  summary: OpenXiangShan Kunminghu out-of-order RV64GCBK processor in Chisel, integrated as an OpenXiRang black-box IP.
+  summary: OpenXiangShan Nanhu out-of-order RV64GC processor (HuanCun L2/L3 generation), integrated as an OpenXiRang black-box IP.
   category: processor
   subcategories:
   - riscv
