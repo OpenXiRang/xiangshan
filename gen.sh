@@ -37,6 +37,10 @@ import glob, hashlib, json, os, sys
 
 cfg = sys.argv[1]
 files = sorted(glob.glob("build/rtl/*.sv") + glob.glob("build/rtl/*.v"))
+with open("build/rtl/files.f", "w") as fl:
+    fl.write("+incdir+build/rtl\n")
+    for f in files:
+        fl.write(f + "\n")
 total_lines = 0
 entries = []
 for f in files:

@@ -33,7 +33,7 @@ emit:
   top: XSTop
   setup: chisel
   rtl:
-  - build/rtl/XSTop.sv
+  - flist: build/rtl/files.f
   clock:
     port: io_clock
   reset:
