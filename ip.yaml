@@ -1,12 +1,14 @@
 name: xiangshan
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 kind: ip
+layer: L4
 lang: chisel
 identity:
   slug: xiangshan-xirang-foreign
   display_name: XiangShan (Kunminghu)
-  summary: OpenXiangShan Kunminghu out-of-order RV64GCBK processor in Chisel, integrated as an OpenXiRang black-box IP.
+  summary: OpenXiangShan Kunminghu out-of-order RV64GCBK processor in Chisel, integrated
+    as an OpenXiRang black-box IP.
   category: processor
   subcategories:
   - riscv
@@ -19,6 +21,11 @@ contract:
     shape: none
     aw: 64
     dw: 64
+socket:
+  kind: core
+  tier: S
+  iface: CohManager
+  coherent: true
 params:
   config:
     type: choice
