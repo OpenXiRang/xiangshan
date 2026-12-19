@@ -21,7 +21,8 @@
   <li><code>MinimalConfig</code> elaboration + <code>firtool 1.149.0</code> (<code>210.5s</code>): emits <code>1,874</code> <code>.sv</code> files / <code>1,896</code> total files (<code>2,199,257</code> lines of SystemVerilog).</li>
   <li><code>verilator --lint-only -Wno-fatal</code> on top module <code>XSTop</code> (all <code>1,896</code> files): passed (<code>466.8s</code>).</li>
   <li>Generated datapath submodule <code>Alu</code> Verilator smoke test: passed (<code>XS_ALU_SMOKE_PASS</code>).</li>
-  <li>Full <code>XSTop</code> split Verilator C++ compilation hits <code>9,688 MB</code> RSS under 11 GiB host RAM and was aborted by watchdog, so <code>ip.yaml</code> remains <code>maturity: planned</code>.</li>
+  <li>Two-step elaboration (<code>--target chirrtl</code> + standalone <code>firtool 1.149.0</code> <code>--split-verilog</code>) emits <code>1,896</code> RTL files.</li>
+  <li>Full <code>XSTop</code> Verilator 5.050 (<code>--output-split 1500 --output-split-cfuncs 40 -O0</code>, <code>8,385</code> object files linked with <code>clang++</code>/<code>g++</code> into <code>106 MB</code> binary) executes RV64I baremetal loop (sum <code>1..16 = 0x88</code>, shift/or <code>0x5a</code>, AXI4 peripheral <code>sw</code> to <code>0x40600008</code>): <code>XS_RV64_SIM_PASS cycle=3546 retired=54 addr=0x40600008 data=0x0000885a</code>.</li>
 </ul>
 
 <h3>License</h3>
